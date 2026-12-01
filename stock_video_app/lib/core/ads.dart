@@ -109,7 +109,7 @@ class AdService {
   /// Called after each successful download. Shows an interstitial on every Nth download,
   /// never in the very first session, at most once per minute.
   void onDownloadCompleted(int downloadCount) {
-    if (Store.adsRemoved || !_initialized) return;
+    if (!_initialized) return;
     if (Store.sessions <= 1) return;
     if (downloadCount % Config.interstitialEveryNDownloads != 0) return;
     final now = DateTime.now();
@@ -153,7 +153,7 @@ class _AdaptiveBannerState extends ConsumerState<AdaptiveBanner> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_requested || ref.read(adsRemovedProvider)) return;
+    if (_requested) return;
     _requested = true;
     _load();
   }
@@ -186,7 +186,7 @@ class _AdaptiveBannerState extends ConsumerState<AdaptiveBanner> {
 
   @override
   Widget build(BuildContext context) {
-    if (ref.watch(adsRemovedProvider) || !_loaded || _ad == null) return const SizedBox.shrink();
+    if (!_loaded || _ad == null) return const SizedBox.shrink();
     return SizedBox(width: _ad!.size.width.toDouble(), height: _ad!.size.height.toDouble(), child: AdWidget(ad: _ad!));
   }
 }

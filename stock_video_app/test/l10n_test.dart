@@ -13,7 +13,7 @@ void main() {
   });
 
   test('all categories are translated', () {
-    for (final c in [...mainCategories, ...gymCategories, ...holidayCategories]) {
+    for (final c in categories) {
       expect(kStrings['en']!.containsKey('cat_${c.label}'), isTrue, reason: c.label);
     }
   });

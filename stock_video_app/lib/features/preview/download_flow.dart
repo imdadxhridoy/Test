@@ -17,7 +17,6 @@ String _mb(int bytes) => bytes <= 0 ? '' : ' · ${(bytes / 1048576).toStringAsFi
 /// Quality picker -> (rewarded ad for HD) -> download with progress -> gallery.
 Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) async {
   final l10n = AppL10n.of(context);
-  final adsRemoved = ref.read(adsRemovedProvider);
   final choice = await showModalBottomSheet<Quality>(
     context: context,
     showDragHandle: true,
@@ -33,7 +32,7 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
           ListTile(
             leading: const Icon(Icons.hd),
             title: Text(ctx.tr('hd_quality')),
-            subtitle: Text('${adsRemoved ? ctx.tr('unlocked') : ctx.tr('watch_ad_unlock')}${_mb(item.hd?.size ?? 0)}'),
+            subtitle: Text('${ctx.tr('watch_ad_unlock')}${_mb(item.hd?.size ?? 0)}'),
             onTap: () => Navigator.pop(ctx, Quality.hd),
           ),
         Padding(
@@ -45,7 +44,7 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
   );
   if (choice == null || !context.mounted) return;
 
-  if (choice == Quality.hd && !adsRemoved) {
+  if (choice == Quality.hd) {
     final ok = await AdService.instance.showRewarded();
     if (!ok) {
       if (context.mounted) {

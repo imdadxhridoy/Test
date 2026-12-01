@@ -4,10 +4,8 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/ads.dart';
-import '../../core/billing.dart';
 import '../../core/config.dart';
 import '../../core/l10n.dart';
-import '../../core/storage.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -44,34 +42,9 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final adsRemoved = ref.watch(adsRemovedProvider);
-    final billing = ref.watch(billingProvider);
-    ref.listen(billingProvider.select((s) => s.message), (_, m) {
-      if (m != null) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
-    });
-
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settings_title'))),
       body: ListView(children: [
-        ListTile(
-          leading: const Icon(Icons.block),
-          title: Text(context.tr(adsRemoved ? 'ads_removed' : 'remove_ads')),
-          subtitle: Text(adsRemoved
-              ? context.tr('ads_removed_sub')
-              : billing.price != null
-                  ? context.tr('one_time', {'price': billing.price!})
-                  : billing.available
-                      ? context.tr('not_available')
-                      : context.tr('play_only')),
-          enabled: adsRemoved || billing.product != null,
-          onTap: adsRemoved ? null : () => ref.read(billingProvider.notifier).buy(),
-        ),
-        if (!adsRemoved)
-          ListTile(
-            leading: const Icon(Icons.restore),
-            title: Text(context.tr('restore')),
-            onTap: () => ref.read(billingProvider.notifier).restore(),
-          ),
         ValueListenableBuilder<bool>(
           valueListenable: AdService.instance.privacyOptionsRequired,
           builder: (_, required, __) => required

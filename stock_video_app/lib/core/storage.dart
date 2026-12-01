@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'models.dart';
@@ -18,23 +17,10 @@ class Store {
   }
 
   static int get sessions => _prefs.get('sessions', defaultValue: 0) as int;
-  static bool get adsRemoved => _prefs.get('adsRemoved', defaultValue: false) as bool;
-  static set adsRemoved(bool v) => _prefs.put('adsRemoved', v);
   static int get downloadCount => _prefs.get('downloadCount', defaultValue: 0) as int;
   static set downloadCount(int v) => _prefs.put('downloadCount', v);
   static String? get language => _prefs.get('lang') as String?;
   static set language(String? v) => v == null ? _prefs.delete('lang') : _prefs.put('lang', v);
-  /// Random anonymous id used only to rate-limit AI requests.
-  static String get deviceId {
-    var id = _prefs.get('deviceId') as String?;
-    if (id == null) {
-      final r = Random.secure();
-      id = List.generate(32, (_) => r.nextInt(16).toRadixString(16)).join();
-      _prefs.put('deviceId', id);
-    }
-    return id;
-  }
-
   static bool get reviewPrompted => _prefs.get('reviewPrompted', defaultValue: false) as bool;
   static set reviewPrompted(bool v) => _prefs.put('reviewPrompted', v);
 
@@ -106,12 +92,3 @@ class DownloadsNotifier extends StateNotifier<List<DownloadedVideo>> {
 
 final downloadsProvider = StateNotifierProvider<DownloadsNotifier, List<DownloadedVideo>>((_) => DownloadsNotifier());
 
-class AdsRemovedNotifier extends StateNotifier<bool> {
-  AdsRemovedNotifier() : super(Store.adsRemoved);
-  void set(bool v) {
-    Store.adsRemoved = v;
-    state = v;
-  }
-}
-
-final adsRemovedProvider = StateNotifierProvider<AdsRemovedNotifier, bool>((_) => AdsRemovedNotifier());

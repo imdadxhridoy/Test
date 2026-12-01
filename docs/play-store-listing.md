@@ -17,13 +17,12 @@ Looking for free video clips for your next Reel, Short or social post? Free Stoc
 ★ My Downloads: watch saved clips offline
 ★ Favorites: keep the clips you love
 ★ Share clips straight to your favorite apps
-★ Remove Ads with a one-time purchase
 
 Great for stock video, background video, reels video, aesthetic video, cinematic b-roll, and royalty free footage for creators, small businesses and presentations.
 
 Videos are provided by Pixabay under the Pixabay Content License. If a clip shows identifiable people, brands or logos, please check that your use is suitable. This app is not affiliated with Pixabay or any social platform.
 
-**Category:** Video Players & Editors  ·  **Contains ads:** Yes  ·  **In-app purchases:** Yes (Remove Ads)
+**Category:** Video Players & Editors  ·  **Contains ads:** Yes  ·  **In-app purchases:** No
 
 **US-specific launch checklist**
 - Rating/ Content rating questionnaire (IARC) — expect Everyone / 3+.
@@ -33,8 +32,6 @@ Videos are provided by Pixabay under the Pixabay Content License. If a clip show
 - Screenshots (8, vertical, US English text): "Free HD stock video", "Swipe like Reels", "Cinematic & aesthetic", "Download in seconds", "Works offline", "Save your favorites", "Share anywhere", "Remove ads once".
 - Test with 12+ US-based testers for 14 days (new personal accounts) — use a US tester group so early ratings reflect your target market.
 
-**Spin-off apps for the US (replace the earlier list):**
-1. Aesthetic Backgrounds & Wallpapers  2. Gym Motivation Videos  3. Holiday Video Backgrounds (seasonal)  4. Cinematic B-Roll Clips  5. Royalty-Free Music for Videos (Pixabay music)  6. Green Screen & Overlay Clips.
 
 ---
 ## Translated listings (add in Play Console → Store presence → Custom listings / Translations)
