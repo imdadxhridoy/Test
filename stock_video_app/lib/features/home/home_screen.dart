@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/ads.dart';
@@ -44,7 +45,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 child: CustomScrollView(slivers: [
                   SliverToBoxAdapter(child: _SearchBar(onTap: () => context.push('/search'))),
                   if (_selected == null && trending.items.isNotEmpty) ...[
-                    const SliverToBoxAdapter(child: _SectionTitle('Trending')),
+                    SliverToBoxAdapter(child: _SectionTitle(context.tr('trending'))),
                     SliverToBoxAdapter(
                       child: SizedBox(
                         height: 180,
@@ -75,13 +76,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           Padding(
                             padding: const EdgeInsets.only(right: 8),
                             child: ChoiceChip(
-                                label: const Text('All'), selected: _selected == null, onSelected: (_) => setState(() => _selected = null)),
+                                label: Text(context.tr('all')), selected: _selected == null, onSelected: (_) => setState(() => _selected = null)),
                           ),
                           for (var i = 0; i < categories.length; i++)
                             Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: ChoiceChip(
-                                label: Text(categories[i].label),
+                                label: Text(context.tr('cat_${categories[i].label}')),
                                 selected: _selected == i,
                                 onSelected: (_) => setState(() => _selected = i),
                               ),
@@ -116,10 +117,10 @@ class _SearchBar extends StatelessWidget {
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(color: const Color(0xFF241A40), borderRadius: BorderRadius.circular(28)),
-            child: const Row(children: [
-              Icon(Icons.search, color: Colors.white54),
-              SizedBox(width: 10),
-              Text('Search cinematic, aesthetic, gym…', style: TextStyle(color: Colors.white54)),
+            child: Row(children: [
+              const Icon(Icons.search, color: Colors.white54),
+              const SizedBox(width: 10),
+              Text(context.tr('search_hint_home'), style: const TextStyle(color: Colors.white54)),
             ]),
           ),
         ),
@@ -139,12 +140,12 @@ class _SectionTitle extends StatelessWidget {
 class _Disclaimer extends StatelessWidget {
   const _Disclaimer();
   @override
-  Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Text(
-          'Royalty-free videos from Pixabay. If a clip shows people, brands or logos, check that your use is suitable.',
+          context.tr('disclaimer'),
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 11, color: Colors.white38),
+          style: const TextStyle(fontSize: 11, color: Colors.white38),
         ),
       );
 }

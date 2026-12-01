@@ -35,3 +35,28 @@ Videos are provided by Pixabay under the Pixabay Content License. If a clip show
 
 **Spin-off apps for the US (replace the earlier list):**
 1. Aesthetic Backgrounds & Wallpapers  2. Gym Motivation Videos  3. Holiday Video Backgrounds (seasonal)  4. Cinematic B-Roll Clips  5. Royalty-Free Music for Videos (Pixabay music)  6. Green Screen & Overlay Clips.
+
+---
+## Translated listings (add in Play Console → Store presence → Custom listings / Translations)
+
+### Hindi (hi-IN)
+**Name:** फ्री स्टॉक वीडियो और बैकग्राउंड
+**Short:** Reels और Shorts के लिए मुफ़्त HD स्टॉक वीडियो और बैकग्राउंड।
+**Full:** अपने अगले Reel या Short के लिए मुफ़्त वीडियो क्लिप चाहिए? फ्री स्टॉक वीडियो में रॉयल्टी-फ़्री स्टॉक वीडियो का बड़ा संग्रह है — स्वाइप करें, प्रीव्यू देखें और सेकंडों में डाउनलोड करें।
+★ सिनेमैटिक, एस्थेटिक, प्रेरणा, जिम, छुट्टियाँ, प्रकृति, शहर, बैकग्राउंड जैसी कैटेगरी
+★ किसी भी शब्द से खोजें · फ़ुल-स्क्रीन वर्टिकल प्रीव्यू
+★ स्टैंडर्ड क्वालिटी मुफ़्त, HD के लिए छोटा विज्ञापन
+★ मेरे डाउनलोड (ऑफ़लाइन) · पसंदीदा · शेयर · एक बार में विज्ञापन हटाएँ
+वीडियो Pixabay द्वारा Pixabay Content License के तहत उपलब्ध हैं। यह ऐप Pixabay से संबद्ध नहीं है।
+
+### Bangla (bn-BD)
+**Name:** ফ্রি স্টক ভিডিও ও ব্যাকগ্রাউন্ড
+**Short:** Reels ও Shorts-এর জন্য বিনামূল্যে HD স্টক ভিডিও ও ব্যাকগ্রাউন্ড।
+**Full:** পরের Reel বা Short-এর জন্য ফ্রি ভিডিও ক্লিপ খুঁজছেন? ফ্রি স্টক ভিডিওতে আছে রয়্যালটি-ফ্রি স্টক ভিডিওর বিশাল সংগ্রহ — সোয়াইপ করুন, প্রিভিউ দেখুন, কয়েক সেকেন্ডে ডাউনলোড করুন।
+★ সিনেম্যাটিক, এসথেটিক, অনুপ্রেরণা, জিম, ছুটির দিন, প্রকৃতি, শহর, ব্যাকগ্রাউন্ড ক্যাটাগরি
+★ যেকোনো শব্দে খুঁজুন · ফুল-স্ক্রিন ভার্টিক্যাল প্রিভিউ
+★ স্ট্যান্ডার্ড কোয়ালিটি ফ্রি, HD-এর জন্য ছোট বিজ্ঞাপন
+★ আমার ডাউনলোড (অফলাইন) · প্রিয় · শেয়ার · একবারেই বিজ্ঞাপন সরান
+ভিডিওগুলো Pixabay Content License-এর অধীনে Pixabay সরবরাহ করে। এই অ্যাপ Pixabay-এর সাথে যুক্ত নয়।
+
+> Note: native-speaker review is recommended before publishing the Hindi/Bangla UI strings (`stock_video_app/lib/core/strings.dart`) and listings.

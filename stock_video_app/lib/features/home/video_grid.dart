@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api.dart';
@@ -8,9 +9,9 @@ import 'widgets.dart';
 
 /// Infinite-scroll grid for a [VideoQuery]. Can be embedded in a scroll view (sliver) or stand alone.
 class VideoGridSliver extends ConsumerWidget {
-  const VideoGridSliver({super.key, required this.query, this.emptyText = 'No videos found.'});
+  const VideoGridSliver({super.key, required this.query, this.emptyText});
   final VideoQuery query;
-  final String emptyText;
+  final String? emptyText;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,7 +21,7 @@ class VideoGridSliver extends ConsumerWidget {
     if (state.items.isEmpty) {
       if (state.error != null) return SliverFillRemaining(hasScrollBody: false, child: ErrorRetry(onRetry: notifier.refresh));
       if (state.loading) return const SliverFillRemaining(hasScrollBody: false, child: Center(child: CircularProgressIndicator()));
-      return SliverFillRemaining(hasScrollBody: false, child: EmptyState(icon: Icons.search_off, text: emptyText));
+      return SliverFillRemaining(hasScrollBody: false, child: EmptyState(icon: Icons.search_off, text: emptyText ?? context.tr('no_videos')));
     }
 
     return SliverMainAxisGroup(slivers: [
@@ -46,7 +47,7 @@ class VideoGridSliver extends ConsumerWidget {
             child: state.loading
                 ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
                 : state.error != null
-                    ? TextButton(onPressed: notifier.loadMore, child: const Text('Tap to retry'))
+                    ? TextButton(onPressed: notifier.loadMore, child: Text(context.tr('tap_retry')))
                     : const PixabayCredit(),
           ),
         ),

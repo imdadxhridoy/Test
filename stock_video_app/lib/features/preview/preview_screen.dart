@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -186,8 +187,8 @@ class _VideoPageState extends ConsumerState<VideoPage> {
                 ? Column(mainAxisSize: MainAxisSize.min, children: [
                     const Icon(Icons.error_outline, color: Colors.white54, size: 40),
                     const SizedBox(height: 8),
-                    const Text('Could not play this video', style: TextStyle(color: Colors.white70)),
-                    TextButton(onPressed: _init, child: const Text('Retry')),
+                    Text(context.tr('cant_play'), style: const TextStyle(color: Colors.white70)),
+                    TextButton(onPressed: _init, child: Text(context.tr('retry'))),
                   ])
                 : const CircularProgressIndicator(),
           ),
@@ -211,16 +212,16 @@ class _VideoPageState extends ConsumerState<VideoPage> {
             _RailButton(
               icon: isFav ? Icons.favorite : Icons.favorite_border,
               color: isFav ? Colors.redAccent : Colors.white,
-              label: 'Favorite',
+              label: context.tr('favorite'),
               onTap: () {
                 ref.read(favoritesProvider.notifier).toggle(item);
                 Analytics.log('favorite_toggle', {'video_id': item.id});
               },
             ),
             const SizedBox(height: 18),
-            _RailButton(icon: Icons.download_rounded, label: 'Download', onTap: () => startDownload(context, ref, item)),
+            _RailButton(icon: Icons.download_rounded, label: context.tr('download'), onTap: () => startDownload(context, ref, item)),
             const SizedBox(height: 18),
-            _RailButton(icon: Icons.share, label: 'Share', onTap: () => shareVideo(context, ref, item)),
+            _RailButton(icon: Icons.share, label: context.tr('share'), onTap: () => shareVideo(context, ref, item)),
           ]),
         ),
         // Credit (required by Pixabay API terms)
@@ -234,7 +235,7 @@ class _VideoPageState extends ConsumerState<VideoPage> {
             const SizedBox(height: 4),
             InkWell(
               onTap: () => launchUrl(Uri.parse(item.pageUrl), mode: LaunchMode.externalApplication),
-              child: Text('Video by ${item.user} on Pixabay',
+              child: Text(context.tr('video_by', {'user': item.user}),
                   style: const TextStyle(color: Colors.white70, fontSize: 12, decoration: TextDecoration.underline)),
             ),
           ]),

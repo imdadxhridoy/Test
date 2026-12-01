@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import '../../core/models.dart';
 
 class VideoTile extends StatelessWidget {
@@ -59,16 +60,16 @@ class VideoTile extends StatelessWidget {
 class PixabayCredit extends StatelessWidget {
   const PixabayCredit({super.key});
   @override
-  Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.symmetric(vertical: 6),
-        child: Text('Videos from Pixabay', style: TextStyle(fontSize: 12, color: Colors.white54)),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text(context.tr('credit'), style: const TextStyle(fontSize: 12, color: Colors.white54)),
       );
 }
 
 class ErrorRetry extends StatelessWidget {
-  const ErrorRetry({super.key, required this.onRetry, this.message = 'Could not load videos. Check your connection.'});
+  const ErrorRetry({super.key, required this.onRetry, this.message});
   final VoidCallback onRetry;
-  final String message;
+  final String? message;
   @override
   Widget build(BuildContext context) => Center(
         child: Padding(
@@ -76,9 +77,9 @@ class ErrorRetry extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.cloud_off, size: 48, color: Colors.white38),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
+            Text(message ?? context.tr('error_load'), textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            FilledButton.tonal(onPressed: onRetry, child: const Text('Try again')),
+            FilledButton.tonal(onPressed: onRetry, child: Text(context.tr('try_again'))),
           ]),
         ),
       );

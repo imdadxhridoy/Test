@@ -21,6 +21,8 @@ class Store {
   static set adsRemoved(bool v) => _prefs.put('adsRemoved', v);
   static int get downloadCount => _prefs.get('downloadCount', defaultValue: 0) as int;
   static set downloadCount(int v) => _prefs.put('downloadCount', v);
+  static String? get language => _prefs.get('lang') as String?;
+  static set language(String? v) => v == null ? _prefs.delete('lang') : _prefs.put('lang', v);
   static bool get reviewPrompted => _prefs.get('reviewPrompted', defaultValue: false) as bool;
   static set reviewPrompted(bool v) => _prefs.put('reviewPrompted', v);
 

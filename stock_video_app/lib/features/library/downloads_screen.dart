@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/models.dart';
@@ -15,9 +16,9 @@ class DownloadsScreen extends ConsumerWidget {
     final list = ref.watch(downloadsProvider);
     final playable = [for (final d in list) d.item.withLocalPath(d.path)];
     return Scaffold(
-      appBar: AppBar(title: const Text('My Downloads')),
+      appBar: AppBar(title: Text(context.tr('dl_title'))),
       body: list.isEmpty
-          ? const EmptyState(icon: Icons.download_outlined, text: 'Nothing downloaded yet.\nYour videos play here, even offline.')
+          ? EmptyState(icon: Icons.download_outlined, text: context.tr('dl_empty'))
           : GridView.builder(
               padding: const EdgeInsets.all(12),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -42,7 +43,7 @@ class DownloadsScreen extends ConsumerWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: const Icon(Icons.play_arrow),
-            title: const Text('Play'),
+            title: Text(ctx.tr('play')),
             onTap: () {
               Navigator.pop(ctx);
               context.push('/preview', extra: PreviewArgs(items: playable, index: i));
@@ -50,7 +51,7 @@ class DownloadsScreen extends ConsumerWidget {
           ),
           ListTile(
             leading: const Icon(Icons.share),
-            title: const Text('Share'),
+            title: Text(ctx.tr('share')),
             onTap: () {
               Navigator.pop(ctx);
               shareVideo(context, ref, playable[i]);
@@ -58,8 +59,8 @@ class DownloadsScreen extends ConsumerWidget {
           ),
           ListTile(
             leading: const Icon(Icons.delete_outline),
-            title: const Text('Delete from app'),
-            subtitle: const Text('The copy in your gallery is kept.'),
+            title: Text(ctx.tr('delete_app')),
+            subtitle: Text(ctx.tr('delete_sub')),
             onTap: () {
               Navigator.pop(ctx);
               ref.read(downloadsProvider.notifier).remove(d);

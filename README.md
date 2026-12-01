@@ -7,7 +7,7 @@ Royalty-free stock video app for US short-form creators (Reels, Shorts, TikTok-s
 - `docs/` — privacy policy, Play Store listing text.
 
 **Features (MVP complete):** home with trending + category chips + infinite grid · search with recent/trending · full-screen vertical preview · SD free / HD via rewarded ad · My Downloads (offline) · Favorites · share video file · Remove Ads (one-time purchase, localized price) · UMP consent · Pixabay credit everywhere · offline banner · in-app review after 3rd download · interstitial every 3rd download (not first session, ≥60s apart).
-_Not built yet (v2): quick editor, music tab, AI captions, Bangla/Hindi UI._
+_v2 done: Hindi + Bangla UI (Settings → Language, follows device language by default). Not built yet: quick editor, music tab, AI captions._
 
 ## 1. Deploy the Worker
 ```

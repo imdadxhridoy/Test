@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
@@ -15,6 +16,7 @@ String _mb(int bytes) => bytes <= 0 ? '' : ' · ${(bytes / 1048576).toStringAsFi
 
 /// Quality picker -> (rewarded ad for HD) -> download with progress -> gallery.
 Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) async {
+  final l10n = AppL10n.of(context);
   final adsRemoved = ref.read(adsRemovedProvider);
   final choice = await showModalBottomSheet<Quality>(
     context: context,
@@ -23,21 +25,20 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         ListTile(
           leading: const Icon(Icons.sd),
-          title: const Text('Standard quality'),
-          subtitle: Text('Free${_mb(item.sd?.size ?? 0)}'),
+          title: Text(context.tr('std_quality')),
+          subtitle: Text('${ctx.tr('free')}${_mb(item.sd?.size ?? 0)}'),
           onTap: () => Navigator.pop(ctx, Quality.sd),
         ),
         if (item.hasDistinctHd)
           ListTile(
             leading: const Icon(Icons.hd),
-            title: const Text('HD quality'),
-            subtitle: Text('${adsRemoved ? 'Unlocked' : 'Watch a short ad to unlock'}${_mb(item.hd?.size ?? 0)}'),
+            title: Text(ctx.tr('hd_quality')),
+            subtitle: Text('${adsRemoved ? ctx.tr('unlocked') : ctx.tr('watch_ad_unlock')}${_mb(item.hd?.size ?? 0)}'),
             onTap: () => Navigator.pop(ctx, Quality.hd),
           ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(16, 4, 16, 12),
-          child: Text('Royalty-free via Pixabay. If a clip shows people or brands, check it suits your use.',
-              style: TextStyle(fontSize: 11, color: Colors.white54)),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+          child: Text(ctx.tr('license_note'), style: const TextStyle(fontSize: 11, color: Colors.white54)),
         ),
       ]),
     ),
@@ -48,7 +49,7 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
     final ok = await AdService.instance.showRewarded();
     if (!ok) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Watch the full ad to unlock HD.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.t('watch_full_ad'))));
       }
       return;
     }
@@ -64,7 +65,7 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
     builder: (ctx) => PopScope(
       canPop: false,
       child: AlertDialog(
-        title: const Text('Downloading…'),
+        title: Text(ctx.tr('downloading')),
         content: ValueListenableBuilder<double>(
           valueListenable: progress,
           builder: (_, v, __) => Column(mainAxisSize: MainAxisSize.min, children: [
@@ -73,7 +74,7 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
             Text('${(v * 100).round()}%'),
           ]),
         ),
-        actions: [TextButton(onPressed: () => cancel.cancel(), child: const Text('Cancel'))],
+        actions: [TextButton(onPressed: () => cancel.cancel(), child: Text(ctx.tr('cancel')))],
       ),
     ),
   );
@@ -87,13 +88,13 @@ Future<void> startDownload(BuildContext context, WidgetRef ref, VideoItem item) 
     Store.downloadCount = Store.downloadCount + 1;
     final n = Store.downloadCount;
     Analytics.log('download', {'quality': choice.name, 'video_id': item.id});
-    messenger.showSnackBar(const SnackBar(content: Text('Saved to your gallery and My Downloads.')));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.t('saved_msg'))));
     _maybeAskReview(n);
     AdService.instance.onDownloadCompleted(n);
   } catch (e) {
     nav.pop();
     if (!(e is DioException && CancelToken.isCancel(e))) {
-      messenger.showSnackBar(const SnackBar(content: Text('Download failed. Check your connection and try again.')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.t('dl_failed'))));
     }
   } finally {
     progress.dispose();
@@ -112,6 +113,7 @@ Future<void> _maybeAskReview(int downloads) async {
 
 /// Shares the video file itself (WhatsApp, Instagram, YouTube Shorts… via the system share sheet).
 Future<void> shareVideo(BuildContext context, WidgetRef ref, VideoItem item) async {
+  final l10n = AppL10n.of(context);
   String? path = item.localPath;
   path ??= ref.read(downloadsProvider).where((d) => d.item.id == item.id).map((d) => d.path).firstOrNull;
   if (path == null || !File(path).existsSync()) {
@@ -121,8 +123,8 @@ Future<void> shareVideo(BuildContext context, WidgetRef ref, VideoItem item) asy
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const PopScope(canPop: false, child: AlertDialog(content: Row(children: [
-        CircularProgressIndicator(), SizedBox(width: 16), Text('Preparing video…')]))),
+      builder: (ctx) => PopScope(canPop: false, child: AlertDialog(content: Row(children: [
+        const CircularProgressIndicator(), const SizedBox(width: 16), Text(ctx.tr('preparing'))]))),
     );
     try {
       final d = await DownloadService.download(item, Quality.sd, onProgress: (v) => progress.value = v, forShare: true);
@@ -130,12 +132,12 @@ Future<void> shareVideo(BuildContext context, WidgetRef ref, VideoItem item) asy
       nav.pop();
     } catch (_) {
       nav.pop();
-      messenger.showSnackBar(const SnackBar(content: Text('Could not prepare the video for sharing.')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.t('share_failed'))));
       return;
     } finally {
       progress.dispose();
     }
   }
   Analytics.log('share', {'video_id': item.id});
-  await Share.shareXFiles([XFile(path)], text: 'Free stock videos: ${Config.playStoreUrl}');
+  await Share.shareXFiles([XFile(path)], text: '${l10n.t('share_text')} ${Config.playStoreUrl}');
 }

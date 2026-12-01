@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/storage.dart';
@@ -11,9 +12,9 @@ class FavoritesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final favs = ref.watch(favoritesProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar: AppBar(title: Text(context.tr('fav_title'))),
       body: favs.isEmpty
-          ? const EmptyState(icon: Icons.favorite_border, text: 'No favorites yet.\nTap the heart on any video to save it here.')
+          ? EmptyState(icon: Icons.favorite_border, text: context.tr('fav_empty'))
           : GridView.builder(
               padding: const EdgeInsets.all(12),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

@@ -6,12 +6,41 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/ads.dart';
 import '../../core/billing.dart';
 import '../../core/config.dart';
+import '../../core/l10n.dart';
 import '../../core/storage.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   Future<void> _open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+  void _pickLanguage(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            title: Text(ctx.tr('lang_system')),
+            trailing: localeNotifier.value == null ? const Icon(Icons.check) : null,
+            onTap: () {
+              setAppLanguage(null);
+              Navigator.pop(ctx);
+            },
+          ),
+          for (final code in supportedLangs)
+            ListTile(
+              title: Text(langNames[code]!),
+              trailing: localeNotifier.value?.languageCode == code ? const Icon(Icons.check) : null,
+              onTap: () {
+                setAppLanguage(code);
+                Navigator.pop(ctx);
+              },
+            ),
+        ]),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,25 +51,25 @@ class SettingsScreen extends ConsumerWidget {
     });
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(context.tr('settings_title'))),
       body: ListView(children: [
         ListTile(
           leading: const Icon(Icons.block),
-          title: Text(adsRemoved ? 'Ads removed' : 'Remove Ads'),
+          title: Text(context.tr(adsRemoved ? 'ads_removed' : 'remove_ads')),
           subtitle: Text(adsRemoved
-              ? 'Thank you for your support! HD downloads are unlocked.'
+              ? context.tr('ads_removed_sub')
               : billing.price != null
-                  ? 'One-time purchase · ${billing.price}'
+                  ? context.tr('one_time', {'price': billing.price!})
                   : billing.available
-                      ? 'Not available right now'
-                      : 'Available on Google Play builds'),
+                      ? context.tr('not_available')
+                      : context.tr('play_only')),
           enabled: adsRemoved || billing.product != null,
           onTap: adsRemoved ? null : () => ref.read(billingProvider.notifier).buy(),
         ),
         if (!adsRemoved)
           ListTile(
             leading: const Icon(Icons.restore),
-            title: const Text('Restore purchase'),
+            title: Text(context.tr('restore')),
             onTap: () => ref.read(billingProvider.notifier).restore(),
           ),
         ValueListenableBuilder<bool>(
@@ -48,36 +77,45 @@ class SettingsScreen extends ConsumerWidget {
           builder: (_, required, __) => required
               ? ListTile(
                   leading: const Icon(Icons.privacy_tip_outlined),
-                  title: const Text('Ad privacy settings'),
+                  title: Text(context.tr('ad_privacy')),
                   onTap: AdService.instance.showPrivacyOptions,
                 )
               : const SizedBox.shrink(),
         ),
         const Divider(),
         ListTile(
+          leading: const Icon(Icons.language),
+          title: Text(context.tr('language')),
+          subtitle: ValueListenableBuilder<Locale?>(
+            valueListenable: localeNotifier,
+            builder: (_, l, __) => Text(l == null ? context.tr('lang_system') : langNames[l.languageCode]!),
+          ),
+          onTap: () => _pickLanguage(context),
+        ),
+        ListTile(
           leading: const Icon(Icons.star_outline),
-          title: const Text('Rate us'),
+          title: Text(context.tr('rate')),
           onTap: () => InAppReview.instance.openStoreListing(),
         ),
         ListTile(
           leading: const Icon(Icons.share_outlined),
-          title: const Text('Share this app'),
-          onTap: () => Share.share('Free HD stock videos for Reels, Shorts and TikTok-style edits: ${Config.playStoreUrl}'),
+          title: Text(context.tr('share_app')),
+          onTap: () => Share.share('${context.tr('share_app_text')} ${Config.playStoreUrl}'),
         ),
         ListTile(
           leading: const Icon(Icons.apps),
-          title: const Text('More apps'),
+          title: Text(context.tr('more_apps')),
           onTap: () => _open(Config.developerPageUrl),
         ),
         const Divider(),
         ListTile(
           leading: const Icon(Icons.policy_outlined),
-          title: const Text('Privacy policy'),
+          title: Text(context.tr('privacy')),
           onTap: () => _open(Config.privacyPolicyUrl),
         ),
         ListTile(
           leading: const Icon(Icons.info_outline),
-          title: const Text('About & attribution'),
+          title: Text(context.tr('about')),
           onTap: () => showAboutDialog(
             context: context,
             applicationName: 'Free Stock Video',
@@ -85,11 +123,8 @@ class SettingsScreen extends ConsumerWidget {
             applicationLegalese: '© Radon Shadow',
             children: [
               const SizedBox(height: 12),
-              const Text('Videos are provided by Pixabay and are royalty-free under the Pixabay Content License. '
-                  'Attribution is not required but is appreciated.\n\n'
-                  'If a clip shows identifiable people, brands or logos, please check that your use is suitable. '
-                  'This app is not affiliated with Pixabay.'),
-              TextButton(onPressed: () => _open('https://pixabay.com/service/license-summary/'), child: const Text('Pixabay license')),
+              Text(context.tr('about_text')),
+              TextButton(onPressed: () => _open('https://pixabay.com/service/license-summary/'), child: Text(context.tr('pixabay_license'))),
             ],
           ),
         ),

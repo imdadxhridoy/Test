@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/ads.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/analytics.dart';
+import 'core/l10n.dart';
 import 'core/router.dart';
 import 'core/storage.dart';
 import 'core/theme.dart';
@@ -18,12 +20,22 @@ Future<void> main() async {
 class App extends StatelessWidget {
   const App({super.key});
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
+  Widget build(BuildContext context) => ValueListenableBuilder<Locale?>(
+        valueListenable: localeNotifier,
+        builder: (_, locale, __) => MaterialApp.router(
         title: 'Free Stock Video',
+        locale: locale,
+        supportedLocales: [for (final l in supportedLangs) Locale(l)],
+        localizationsDelegates: const [
+          AppL10n.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         debugShowCheckedModeBanner: false,
         theme: darkTheme,
         darkTheme: darkTheme,
         themeMode: ThemeMode.dark,
         routerConfig: router,
-      );
+      ));
 }
