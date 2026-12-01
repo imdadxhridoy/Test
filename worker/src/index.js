@@ -13,7 +13,10 @@ export function buildCacheKey(url) {
   const q = (url.searchParams.get("q") || "").trim().toLowerCase().slice(0, 100);
   const category = (url.searchParams.get("category") || "").toLowerCase();
   const page = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10) || 1);
-  return { q, category: CATEGORIES.has(category) ? category : "", page, key: `v1:${q}|${category}|${page}` };
+  const orderRaw = url.searchParams.get("order") || "";
+  const order = orderRaw === "popular" || orderRaw === "latest" ? orderRaw : "";
+  const cat = CATEGORIES.has(category) ? category : "";
+  return { q, category: cat, order, page, key: `v1:${q}|${cat}|${order}|${page}` };
 }
 
 export default {
@@ -22,7 +25,7 @@ export default {
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
     if (url.pathname !== "/search") return json({ error: "not_found" }, 404);
 
-    const { q, category, page, key } = buildCacheKey(url);
+    const { q, category, order, page, key } = buildCacheKey(url);
     const cached = await env.CACHE.get(key);
     if (cached) return new Response(cached, { headers: { "content-type": "application/json", "access-control-allow-origin": "*", "x-cache": "HIT" } });
 
@@ -33,6 +36,7 @@ export default {
     api.searchParams.set("safesearch", "true");
     if (q) api.searchParams.set("q", q);
     if (category) api.searchParams.set("category", category);
+    if (order) api.searchParams.set("order", order);
 
     const res = await fetch(api.toString());
     if (!res.ok) return json({ error: "upstream_error", status: res.status }, 502);

@@ -1,15 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'core/ads.dart';
+import 'core/analytics.dart';
 import 'core/router.dart';
+import 'core/storage.dart';
 import 'core/theme.dart';
 
-void main() => runApp(const ProviderScope(child: App()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Store.init();
+  await Analytics.init();
+  runApp(const ProviderScope(child: App()));
+  // Ads start after the first frame so launch is never blocked by consent/ad loading.
+  AdService.instance.init();
+}
 
 class App extends StatelessWidget {
   const App({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp.router(
         title: 'Free Stock Video',
+        debugShowCheckedModeBanner: false,
         theme: darkTheme,
         darkTheme: darkTheme,
         themeMode: ThemeMode.dark,

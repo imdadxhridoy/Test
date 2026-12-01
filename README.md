@@ -1,28 +1,53 @@
 # Free Stock Video (Radon Shadow)
 
-Royalty-free stock video app. See the build plan doc for the 7-day roadmap.
+Royalty-free stock video app for Reels, Shorts and WhatsApp status creators.
 
-- `worker/` – Cloudflare Worker proxy for Pixabay (hides API key, 24h KV cache).
-- `stock_video_app/` – Flutter app (Riverpod, go_router, dio, Material 3 dark).
+- `worker/` — Cloudflare Worker that proxies Pixabay (hides the API key, 24h KV cache).
+- `stock_video_app/` — Flutter app (Riverpod, go_router, dio, Hive, AdMob, Play Billing, Firebase).
+- `docs/` — privacy policy, Play Store listing text.
 
-## Day 1 setup
+**Features (MVP complete):** home with trending + category chips + infinite grid · search with recent/trending · full-screen vertical preview · SD free / HD via rewarded ad · My Downloads (offline) · Favorites · share video file · Remove Ads (one-time purchase, localized price) · UMP consent · Pixabay credit everywhere · offline banner · in-app review after 3rd download · interstitial every 3rd download (not first session, ≥60s apart).
+_Not built yet (v2): quick editor, music tab, AI captions, Bangla/Hindi UI._
 
-### Worker
+## 1. Deploy the Worker
 ```
 cd worker && npm install
 npx wrangler login
-npx wrangler kv namespace create CACHE      # paste the id into wrangler.toml
-npx wrangler secret put PIXABAY_KEY         # your key from pixabay.com/api/docs
-npm test                                    # local unit test
-npx wrangler deploy
+npx wrangler kv namespace create CACHE      # paste id into wrangler.toml
+npx wrangler secret put PIXABAY_KEY         # free key: pixabay.com/api/docs
+npm test && npx wrangler deploy             # note the https://….workers.dev URL
 ```
-Local dev: `npx wrangler dev` (serves on :8787).
 
-### App
-Flutter is not generated here. On a machine with Flutter installed:
+## 2. Run the app
 ```
-cd stock_video_app
-flutter create . --project-name stock_video_app --org com.radonshadow --platforms android
+cd stock_video_app && flutter pub get
+flutter run --dart-define=WORKER_URL=https://<your>.workers.dev
 ```
-Then set `applicationId "com.radonshadow.freestockvideo"` in `android/app/build.gradle`
-and run `flutter run --dart-define=WORKER_URL=https://<your-worker>.workers.dev`.
+Debug builds use Google's **test** ad units, so ads are safe to click.
+
+## 3. Optional Firebase (analytics + crashes)
+Create a Firebase project, add Android app `com.radonshadow.freestockvideo`, download
+`google-services.json` into `stock_video_app/android/app/`. The Gradle plugins apply automatically when the file exists; without it the app still runs.
+
+## 4. Release build
+1. In AdMob create an Android app + banner/interstitial/rewarded units. Put the **App ID** in
+   `android/app/src/main/AndroidManifest.xml` (replace the test id `ca-app-pub-3940256099942544~3347511713`).
+2. Create your upload key and keep it safe (backed up, never committed):
+   `keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
+   then create `android/key.properties`:
+   ```
+   storePassword=…
+   keyPassword=…
+   keyAlias=upload
+   storeFile=/absolute/path/upload-keystore.jks
+   ```
+3. Build:
+```
+flutter build appbundle --release \
+  --dart-define=WORKER_URL=https://<your>.workers.dev \
+  --dart-define=ADMOB_BANNER=ca-app-pub-xxx/yyy \
+  --dart-define=ADMOB_INTERSTITIAL=ca-app-pub-xxx/yyy \
+  --dart-define=ADMOB_REWARDED=ca-app-pub-xxx/yyy \
+  --dart-define=PRIVACY_URL=https://<your-hosted-privacy-policy>
+```
+4. Play Console: create the in-app product **`remove_ads`** (non-consumable) and set price tiers; upload the `.aab` to closed testing (12 testers × 14 days for new personal accounts); fill listing from `docs/play-store-listing.md`; host `docs/privacy-policy.md` (e.g. GitHub Pages) and set its URL.

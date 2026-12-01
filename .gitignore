@@ -2,3 +2,13 @@ node_modules/
 .dart_tool/
 build/
 .wrangler/
+.gradle/
+.idea/
+*.iml
+local.properties
+# Secrets — never commit
+key.properties
+*.jks
+*.keystore
+google-services.json
+.dev.vars

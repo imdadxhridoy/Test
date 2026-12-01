@@ -7,12 +7,43 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_riverpod: ^2.5.1
-  go_router: ^14.2.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.5
   dio: ^5.5.0
+  video_player: ^2.9.0
+  cached_network_image: ^4.0.7
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.4
+  share_plus: ^13.3.1
+  gal: ^3.0.1
+  url_launcher: ^6.3.0
+  in_app_review: ^2.0.9
+  connectivity_plus: ^7.3.2
+  google_mobile_ads: ^9.2.0
+  in_app_purchase: ^3.2.0
+  firebase_core: ^5.2.0
+  firebase_analytics: ^13.1.0
+  firebase_crashlytics: ^6.1.0
 flutter:
   uses-material-design: true
+  assets:
+    - assets/icon.png
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+
+flutter_launcher_icons:
+  android: true
+  image_path: assets/icon.png
+  adaptive_icon_background: "#1B1033"
+  adaptive_icon_foreground: assets/icon_fg.png
+flutter_native_splash:
+  color: "#0F0A1E"
+  image: assets/icon_fg.png
+  android_12:
+    color: "#0F0A1E"
+    image: assets/icon_fg.png
