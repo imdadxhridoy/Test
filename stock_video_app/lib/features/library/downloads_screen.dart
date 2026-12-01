@@ -50,6 +50,14 @@ class DownloadsScreen extends ConsumerWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.content_cut),
+            title: Text(ctx.tr('edit')),
+            onTap: () {
+              Navigator.pop(ctx);
+              context.push('/editor', extra: playable[i]);
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.share),
             title: Text(ctx.tr('share')),
             onTap: () {

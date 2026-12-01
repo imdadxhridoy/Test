@@ -7,7 +7,9 @@ Royalty-free stock video app for US short-form creators (Reels, Shorts, TikTok-s
 - `docs/` — privacy policy, Play Store listing text.
 
 **Features (MVP complete):** home with trending + category chips + infinite grid · search with recent/trending · full-screen vertical preview · SD free / HD via rewarded ad · My Downloads (offline) · Favorites · share video file · Remove Ads (one-time purchase, localized price) · UMP consent · Pixabay credit everywhere · offline banner · in-app review after 3rd download · interstitial every 3rd download (not first session, ≥60s apart).
-_v2 done: Hindi + Bangla UI (Settings → Language, follows device language by default). Not built yet: quick editor, music tab, AI captions._
+_Also included: Hindi + Bangla UI (Settings → Language) and a **Quick editor** (My Downloads → Edit: trim, 9:16 crop, text overlay, optional music from your device; on-device Media3 export)._
+
+**Not built, and why:** (1) *Music tab* — Pixabay's public API covers images and videos only, so there is no free music feed to plug in; pick a licensed music API (e.g. a CC/royalty-free provider whose terms allow in-app use) before building it. (2) *AI captions* — needs a paid AI backend plus server-side purchase verification; add it only once the base app has users.
 
 ## 1. Deploy the Worker
 ```

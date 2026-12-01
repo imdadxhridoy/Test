@@ -1,4 +1,6 @@
 import 'package:go_router/go_router.dart';
+import '../features/editor/editor_screen.dart';
+import '../core/models.dart';
 import '../features/home/home_screen.dart';
 import '../features/library/downloads_screen.dart';
 import '../features/library/favorites_screen.dart';
@@ -19,6 +21,7 @@ final router = GoRouter(
       ],
     ),
     GoRoute(path: '/search', builder: (_, __) => const SearchScreen()),
+    GoRoute(path: '/editor', builder: (_, s) => EditorScreen(item: s.extra as VideoItem)),
     GoRoute(path: '/preview', builder: (_, s) => PreviewScreen(args: s.extra as PreviewArgs)),
   ],
 );
