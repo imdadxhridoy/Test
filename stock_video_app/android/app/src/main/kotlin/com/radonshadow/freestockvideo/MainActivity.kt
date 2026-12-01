@@ -10,7 +10,18 @@ import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
 import androidx.media3.common.Effect
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.audio.AudioProcessor
+import androidx.media3.common.audio.ChannelMixingAudioProcessor
+import androidx.media3.common.audio.ChannelMixingMatrix
+import androidx.media3.common.audio.SonicAudioProcessor
+import androidx.media3.effect.Contrast
+import androidx.media3.effect.HslAdjustment
+import androidx.media3.effect.RgbAdjustment
+import androidx.media3.effect.RgbFilter
+import androidx.media3.effect.SpeedChangeEffect
+import androidx.media3.transformer.DefaultEncoderFactory
+import androidx.media3.transformer.VideoEncoderSettings
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.OverlaySettings
@@ -60,50 +71,93 @@ class MainActivity : FlutterActivity() {
             val output = a["output"] as String
             val startMs = (a["startMs"] as Number).toLong()
             val endMs = (a["endMs"] as Number).toLong()
+            val mode = (a["mode"] as String?) ?: "edit" // edit | compress | audio
             val text = (a["text"] as String?)?.trim().orEmpty()
             val position = (a["position"] as String?) ?: "bottom"
             val audio = a["audio"] as String?
             val crop = (a["crop916"] as Boolean?) ?: true
+            val speed = ((a["speed"] as Number?)?.toFloat() ?: 1f).coerceIn(0.25f, 4f)
+            val filter = (a["filter"] as String?) ?: "none"
+            val videoVolume = ((a["videoVolume"] as Number?)?.toFloat() ?: 1f).coerceIn(0f, 1f)
+            val musicVolume = ((a["musicVolume"] as Number?)?.toFloat() ?: 1f).coerceIn(0f, 1f)
+            val compressHeight = (a["compressHeight"] as Number?)?.toInt() ?: 720
+            val compressBitrate = (a["compressBitrate"] as Number?)?.toInt() ?: 2_000_000
 
             File(output).parentFile?.mkdirs()
             File(output).delete()
 
+            fun volumeProcessor(v: Float): ChannelMixingAudioProcessor {
+                val p = ChannelMixingAudioProcessor()
+                for (n in 1..2) p.putChannelMixingMatrix(ChannelMixingMatrix.create(n, n).scaleBy(v))
+                return p
+            }
+
             val videoEffects = ArrayList<Effect>()
-            if (crop) videoEffects.add(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
-            if (text.isNotEmpty()) {
-                val span = SpannableString(text)
-                span.setSpan(ForegroundColorSpan(Color.WHITE), 0, text.length, 0)
-                span.setSpan(BackgroundColorSpan(0x99000000.toInt()), 0, text.length, 0)
-                span.setSpan(AbsoluteSizeSpan(64, false), 0, text.length, 0)
-                val y = when (position) { "top" -> 0.7f; "middle" -> 0f; else -> -0.7f }
-                val settings = OverlaySettings.Builder()
-                    .setBackgroundFrameAnchor(0f, y)
-                    .setOverlayFrameAnchor(0f, 0f)
-                    .build()
-                videoEffects.add(OverlayEffect(ImmutableList.of<androidx.media3.effect.TextureOverlay>(TextOverlay.createStaticTextOverlay(span, settings))))
+            val audioProcessors = ArrayList<AudioProcessor>()
+
+            if (mode == "edit") {
+                if (speed != 1f) {
+                    videoEffects.add(SpeedChangeEffect(speed))
+                    audioProcessors.add(SonicAudioProcessor().apply { setSpeed(speed); setPitch(1f) })
+                }
+                when (filter) {
+                    "grayscale" -> videoEffects.add(RgbFilter.createGrayscaleFilter())
+                    "vivid" -> {
+                        videoEffects.add(HslAdjustment.Builder().adjustSaturation(35f).build())
+                        videoEffects.add(Contrast(0.2f))
+                    }
+                    "warm" -> videoEffects.add(RgbAdjustment.Builder().setRedScale(1.12f).setBlueScale(0.88f).build())
+                    "cool" -> videoEffects.add(RgbAdjustment.Builder().setRedScale(0.88f).setBlueScale(1.12f).build())
+                }
+                if (crop) videoEffects.add(Presentation.createForAspectRatio(9f / 16f, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
+                if (text.isNotEmpty()) {
+                    val span = SpannableString(text)
+                    span.setSpan(ForegroundColorSpan(Color.WHITE), 0, text.length, 0)
+                    span.setSpan(BackgroundColorSpan(0x99000000.toInt()), 0, text.length, 0)
+                    span.setSpan(AbsoluteSizeSpan(64, false), 0, text.length, 0)
+                    val y = when (position) { "top" -> 0.7f; "middle" -> 0f; else -> -0.7f }
+                    val settings = OverlaySettings.Builder()
+                        .setBackgroundFrameAnchor(0f, y)
+                        .setOverlayFrameAnchor(0f, 0f)
+                        .build()
+                    videoEffects.add(OverlayEffect(ImmutableList.of<androidx.media3.effect.TextureOverlay>(TextOverlay.createStaticTextOverlay(span, settings))))
+                }
+                if (videoVolume < 1f && audio == null) audioProcessors.add(volumeProcessor(videoVolume))
+            } else if (mode == "compress") {
+                videoEffects.add(Presentation.createForHeight(compressHeight))
             }
 
             val clip = MediaItem.ClippingConfiguration.Builder()
                 .setStartPositionMs(startMs).setEndPositionMs(endMs).build()
-            val video = EditedMediaItem.Builder(
+            val videoBuilder = EditedMediaItem.Builder(
                 MediaItem.Builder().setUri(Uri.fromFile(File(input))).setClippingConfiguration(clip).build()
-            ).setEffects(Effects(ArrayList<AudioProcessor>(), videoEffects))
-                .setRemoveAudio(audio != null)
-                .build()
+            ).setEffects(Effects(audioProcessors, videoEffects))
+            if (mode == "audio") videoBuilder.setRemoveVideo(true)
+            if (mode == "edit" && audio != null) videoBuilder.setRemoveAudio(true)
+            val video = videoBuilder.build()
 
             val sequences = ArrayList<EditedMediaItemSequence>()
             sequences.add(EditedMediaItemSequence.Builder(video).build())
-            if (audio != null) {
+            if (mode == "edit" && audio != null) {
                 val aClip = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(0).build()
                 val music = EditedMediaItem.Builder(
                     MediaItem.Builder().setUri(Uri.fromFile(File(audio))).setClippingConfiguration(aClip).build()
-                ).build()
+                ).setEffects(Effects(arrayListOf<AudioProcessor>(volumeProcessor(musicVolume)), ArrayList<Effect>())).build()
                 sequences.add(EditedMediaItemSequence.Builder(music).setIsLooping(true).build())
             }
             val composition = Composition.Builder(sequences).build()
 
             main.post {
-                val t = Transformer.Builder(this)
+                val builder = Transformer.Builder(this)
+                if (mode == "audio") builder.setAudioMimeType(MimeTypes.AUDIO_AAC)
+                if (mode == "compress") {
+                    builder.setEncoderFactory(
+                        DefaultEncoderFactory.Builder(this)
+                            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(compressBitrate).build())
+                            .build()
+                    )
+                }
+                val t = builder
                     .addListener(object : Transformer.Listener {
                         override fun onCompleted(c: Composition, r: ExportResult) {
                             main.removeCallbacksAndMessages(null)

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../features/editor/editor_screen.dart';
 import '../core/models.dart';
+import '../features/ai/ai_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/library/downloads_screen.dart';
 import '../features/library/favorites_screen.dart';
@@ -17,6 +18,7 @@ final router = GoRouter(
         StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, __) => const HomeScreen())]),
         StatefulShellBranch(routes: [GoRoute(path: '/favorites', builder: (_, __) => const FavoritesScreen())]),
         StatefulShellBranch(routes: [GoRoute(path: '/downloads', builder: (_, __) => const DownloadsScreen())]),
+        StatefulShellBranch(routes: [GoRoute(path: '/ai', builder: (_, __) => const AiScreen())]),
         StatefulShellBranch(routes: [GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen())]),
       ],
     ),
