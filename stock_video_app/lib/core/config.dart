@@ -6,7 +6,7 @@ class Config {
   /// Must be hosted publicly; required by Google Play. See docs/privacy-policy.md.
   static const privacyPolicyUrl = String.fromEnvironment('PRIVACY_URL', defaultValue: 'https://imdadxhridoy.github.io/Test/privacy-policy.html');
   static const developerPageUrl = String.fromEnvironment('DEVELOPER_URL', defaultValue: 'https://play.google.com/store/apps/dev?id=0');
-  static const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.radonshadow.freestockvideo';
+  static const playStoreUrl = 'https://play.google.com/store/apps/details?id=$appPackage';
 
   static const removeAdsProductId = 'remove_ads';
 
@@ -28,8 +28,9 @@ class Category {
   final String pixabayCategory;
 }
 
-// US-market categories: what American short-form creators actually search for.
-const categories = <Category>[
+const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'main');
+
+const mainCategories = <Category>[
   Category('Cinematic', query: 'cinematic'),
   Category('Aesthetic', query: 'aesthetic'),
   Category('Motivation', query: 'motivation success sunrise'),
@@ -42,3 +43,42 @@ const categories = <Category>[
   Category('Backgrounds', pixabayCategory: 'backgrounds'),
   Category('Sky', query: 'sky clouds'),
 ];
+
+const gymCategories = <Category>[
+  Category('Workout', query: 'workout training'),
+  Category('Bodybuilding', query: 'bodybuilding weights'),
+  Category('Cardio', query: 'cardio treadmill'),
+  Category('Running', query: 'running jogging'),
+  Category('Yoga', query: 'yoga'),
+  Category('Boxing', query: 'boxing'),
+  Category('Stretching', query: 'stretching'),
+  Category('Motivation', query: 'motivation sunrise success'),
+];
+
+const holidayCategories = <Category>[
+  Category('Christmas', query: 'christmas'),
+  Category('NewYear', query: 'new year fireworks'),
+  Category('Halloween', query: 'halloween'),
+  Category('Thanksgiving', query: 'thanksgiving autumn'),
+  Category('Valentines', query: 'valentines hearts'),
+  Category('Easter', query: 'easter spring'),
+  Category('Snow', query: 'snow winter'),
+  Category('Fireworks', query: 'fireworks'),
+];
+
+/// Categories shown on the home screen for the app flavor being built.
+const categories = flavor == 'gym' ? gymCategories : flavor == 'holiday' ? holidayCategories : mainCategories;
+
+/// Search keywords offered on the search screen.
+const trendingKeywords = flavor == 'gym'
+    ? ['workout', 'gym motivation', 'running', 'yoga', 'weights', 'boxing', 'sunrise run', 'stretching']
+    : flavor == 'holiday'
+        ? ['christmas', 'snow', 'fireworks', 'halloween', 'pumpkin', 'new year', 'thanksgiving', 'hearts']
+        : ['aesthetic background', 'cinematic', 'motivation', 'gym', 'christmas', 'city night', 'rain', 'ocean', 'sunset', 'neon', 'fall leaves', 'snow'];
+
+const appTitle = flavor == 'gym' ? 'Gym Motivation Videos' : flavor == 'holiday' ? 'Holiday Video Backgrounds' : 'Free Stock Video';
+const appPackage = flavor == 'gym'
+    ? 'com.radonshadow.gymmotivationvideos'
+    : flavor == 'holiday'
+        ? 'com.radonshadow.holidaybackgrounds'
+        : 'com.radonshadow.freestockvideo';

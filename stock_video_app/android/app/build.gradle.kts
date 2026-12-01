@@ -16,6 +16,28 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    buildFeatures { resValues = true }
+    flavorDimensions += "app"
+    productFlavors {
+        create("stock") {
+            dimension = "app"
+                resValue("string", "app_name", "Free Stock Video")
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713" // TEST id: replace
+        }
+        create("gym") {
+            dimension = "app"
+            applicationId = "com.radonshadow.gymmotivationvideos"
+            resValue("string", "app_name", "Gym Motivation Videos")
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713" // TEST id: replace
+        }
+        create("holiday") {
+            dimension = "app"
+            applicationId = "com.radonshadow.holidaybackgrounds"
+            resValue("string", "app_name", "Holiday Video Backgrounds")
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713" // TEST id: replace
+        }
+    }
+
     defaultConfig {
         applicationId = "com.radonshadow.freestockvideo"
         // You can update the following values to match your application needs.

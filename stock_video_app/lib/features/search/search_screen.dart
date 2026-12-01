@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import '../../core/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/analytics.dart';
+import '../../core/config.dart';
 import '../../core/models.dart';
 import '../../core/storage.dart';
 import '../home/video_grid.dart';
 
-const _trendingKeywords = ['aesthetic background', 'cinematic', 'motivation', 'gym', 'christmas', 'city night', 'rain', 'ocean', 'sunset', 'neon', 'fall leaves', 'snow'];
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
@@ -84,7 +84,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               Text(context.tr('trending_keywords'), style: const TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                for (final k in _trendingKeywords) ActionChip(label: Text(k), onPressed: () => _submit(k)),
+                for (final k in trendingKeywords) ActionChip(label: Text(k), onPressed: () => _submit(k)),
               ]),
             ]),
     );

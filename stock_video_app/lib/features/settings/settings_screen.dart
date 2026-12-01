@@ -118,7 +118,7 @@ class SettingsScreen extends ConsumerWidget {
           title: Text(context.tr('about')),
           onTap: () => showAboutDialog(
             context: context,
-            applicationName: 'Free Stock Video',
+            applicationName: appTitle,
             applicationVersion: '1.0.0',
             applicationLegalese: '© Radon Shadow',
             children: [

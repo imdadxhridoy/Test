@@ -57,3 +57,19 @@ flutter build appbundle --release \
   --dart-define=PRIVACY_URL=https://<your-hosted-privacy-policy>
 ```
 4. Play Console: create the in-app product **`remove_ads`** (non-consumable) and set price tiers; upload the `.aab` to closed testing (12 testers × 14 days for new personal accounts); fill listing from `docs/play-store-listing.md`; host `docs/privacy-policy.md` (e.g. GitHub Pages) and set its URL.
+
+## App family (one codebase, three apps)
+| Flavor | App name | Package | Categories |
+|---|---|---|---|
+| `stock` | Free Stock Video | com.radonshadow.freestockvideo | cinematic, aesthetic, gym, holidays… |
+| `gym` | Gym Motivation Videos | com.radonshadow.gymmotivationvideos | workout, bodybuilding, cardio, yoga… |
+| `holiday` | Holiday Video Backgrounds | com.radonshadow.holidaybackgrounds | christmas, new year, halloween, snow… |
+
+Build each (replace `gym` with `stock` / `holiday`):
+```
+flutter build appbundle --release --flavor gym --dart-define=FLAVOR=gym \
+  --dart-define=WORKER_URL=… --dart-define=ADMOB_BANNER=… (per-app AdMob units)
+```
+Per app you still need: its own AdMob app + units (put the App ID in `productFlavors` in `android/app/build.gradle.kts`), its own `remove_ads` product in Play Console, and its own store listing. Each flavor has a distinct icon (`android/app/src/<flavor>/res`).
+
+**Play policy warning:** Google rejects "repetitive content" / spam apps that are near-identical copies. Give each app a real purpose, its own screenshots, description and features, and don't publish many look-alikes at once. Start with one, measure, then add the next.

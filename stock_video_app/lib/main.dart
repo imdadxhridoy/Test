@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/ads.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/analytics.dart';
+import 'core/config.dart';
 import 'core/l10n.dart';
 import 'core/router.dart';
 import 'core/storage.dart';
@@ -23,7 +24,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<Locale?>(
         valueListenable: localeNotifier,
         builder: (_, locale, __) => MaterialApp.router(
-        title: 'Free Stock Video',
+        title: appTitle,
         locale: locale,
         supportedLocales: [for (final l in supportedLangs) Locale(l)],
         localizationsDelegates: const [
