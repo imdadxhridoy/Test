@@ -21,3 +21,5 @@ _Last updated: 1 December 2026. Publisher: Radon Shadow. Contact: <YOUR_EMAIL>_
 **Your choices.** You can uninstall the app to remove all local data. For questions or deletion requests about any data we hold, contact us at the address above.
 
 **Changes.** We may update this policy; the date above will change when we do.
+
+**Your US privacy rights (California and other states).** We do not sell your personal information. Advertising partners may receive your advertising ID to show ads; you can limit this in Settings → Ads → "Delete/Reset advertising ID" on your device, or via Ad privacy settings in the app. You may request access to or deletion of any data we hold about you by emailing the address above.

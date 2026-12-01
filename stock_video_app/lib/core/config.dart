@@ -28,12 +28,16 @@ class Category {
   final String pixabayCategory;
 }
 
+// US-market categories: what American short-form creators actually search for.
 const categories = <Category>[
+  Category('Cinematic', query: 'cinematic'),
+  Category('Aesthetic', query: 'aesthetic'),
+  Category('Motivation', query: 'motivation success sunrise'),
+  Category('Gym', query: 'gym fitness workout'),
+  Category('Holidays', query: 'christmas holiday'),
   Category('Nature', pixabayCategory: 'nature'),
-  Category('City', query: 'city'),
-  Category('Islamic', query: 'mosque islamic'),
+  Category('City', query: 'city night'),
   Category('Love', query: 'love romantic'),
-  Category('Sad', query: 'sad rain alone'),
   Category('Gaming', query: 'gaming neon'),
   Category('Backgrounds', pixabayCategory: 'backgrounds'),
   Category('Sky', query: 'sky clouds'),

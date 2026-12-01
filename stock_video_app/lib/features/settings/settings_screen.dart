@@ -62,7 +62,7 @@ class SettingsScreen extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.share_outlined),
           title: const Text('Share this app'),
-          onTap: () => Share.share('Free HD stock videos for Reels, Shorts & WhatsApp status: ${Config.playStoreUrl}'),
+          onTap: () => Share.share('Free HD stock videos for Reels, Shorts and TikTok-style edits: ${Config.playStoreUrl}'),
         ),
         ListTile(
           leading: const Icon(Icons.apps),

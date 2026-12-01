@@ -5,7 +5,7 @@ import '../../core/models.dart';
 import '../../core/storage.dart';
 import '../home/video_grid.dart';
 
-const _trendingKeywords = ['reels background', 'whatsapp status', 'nature', 'rain', 'ocean', 'city night', 'love', 'mosque', 'neon', 'sunset'];
+const _trendingKeywords = ['aesthetic background', 'cinematic', 'motivation', 'gym', 'christmas', 'city night', 'rain', 'ocean', 'sunset', 'neon', 'fall leaves', 'snow'];
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});

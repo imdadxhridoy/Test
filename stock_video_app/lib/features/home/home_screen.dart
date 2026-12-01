@@ -119,7 +119,7 @@ class _SearchBar extends StatelessWidget {
             child: const Row(children: [
               Icon(Icons.search, color: Colors.white54),
               SizedBox(width: 10),
-              Text('Search reels, status, backgrounds…', style: TextStyle(color: Colors.white54)),
+              Text('Search cinematic, aesthetic, gym…', style: TextStyle(color: Colors.white54)),
             ]),
           ),
         ),

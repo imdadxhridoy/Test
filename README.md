@@ -1,6 +1,6 @@
 # Free Stock Video (Radon Shadow)
 
-Royalty-free stock video app for Reels, Shorts and WhatsApp status creators.
+Royalty-free stock video app for US short-form creators (Reels, Shorts, TikTok-style edits). Primary market: United States (English).
 
 - `worker/` — Cloudflare Worker that proxies Pixabay (hides the API key, 24h KV cache).
 - `stock_video_app/` — Flutter app (Riverpod, go_router, dio, Hive, AdMob, Play Billing, Firebase).
